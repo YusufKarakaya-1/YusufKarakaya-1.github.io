@@ -168,6 +168,16 @@ img,video{
   margin-top:8px
 }
 
+.project-media figcaption {
+  margin-top: 0.55rem;
+  padding-left: 0.2rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #777;
+  text-align: left;
+  letter-spacing: 0.01em;
+}
+
 .intro-strip{
   background:#111;
   color:#fff;
