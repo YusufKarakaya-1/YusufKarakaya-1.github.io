@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+# license removed for brevity
+
+import rospy as rp
+from geometry_msgs.msg import Pose, Vector3
+from mirte_msgs.msg import *
+from mirte_msgs.srv import *
+from sensor_msgs.msg import *
+from std_srvs.srv import *
+import time
+
+SetRightSpeed = rp.ServiceProxy('/mirte/set_right_speed', SetMotorSpeed)
+SetLeftSpeed = rp.ServiceProxy('/mirte/set_left_speed', SetMotorSpeed)
+GetDistanceLeft = rp.ServiceProxy('/mirte/get_distance_left',GetDistance)
+GetDistanceRight = rp.ServiceProxy('/mirte/get_distance_right',GetDistance)
+GetPinValue = rp.ServiceProxy('/mirte/get_pin_value', GetPinValue)
+SetLeftServo =rp.ServiceProxy('/mirte/set_left_servo_angle',SetServoAngle)
+GetLeftValue = rp.ServiceProxy('/mirte/get_intensity_left',GetIntensity)
+GetRightValue = rp.ServiceProxy('/mirte/get_intensity_right',GetIntensity)
+
+start = 0
+
+SetLeftServo(180)
+
+ir_left = GetLeftValue()
+Left_waarde = ir_left.data
+#print(int(Left_waarde))
+
+
+ir_right = GetRightValue()
+Right_waarde = ir_right.data
+#print(int(Right_waarde))
+def distancecallback(data): 
+    def random():
+        pinA2waarde = GetPinValue('18','analog')  # Dit is pin A2.  LET OP: dit is voor de arduino, waar alleen pinnen 14-21 analoge ingangen zijn. Gebruik andere pinnen bij de PICO.
+        print('afstand links:  ',afstand_links, pinA2waarde)
+        print('afstand rechts:  ',afstand_rechts, pinA2waarde)
+
+        if int(afstand_links.data) > 50:
+          afstand_links.data = 50    
+        if int(afstand_rechts.data) > 50:
+          afstand_rechts.data = 50    
+        
+
+
+        if int(afstand_links.data) < int(afstand_rechts.data):
+          s = int(afstand_links.data)
+        elif int(afstand_links.data) > int(afstand_rechts.data):
+          s = int(afstand_rechts.data)
+        else:
+          afstand = int((int(afstand_links.data) + int(afstand_rechts.data)) / 2)
+          s = int(afstand) 
+        print(s)
+
+
+
+
+        kp = 10
+        referentie = 22
+        snelheid = p_controller(s, referentie, kp)
+        print('snelheid ', int(snelheid))
+        snelheid1 = int(1 * snelheid)
+        snelheid2 = int(-1 * snelheid)
+
+        Verschil = int(afstand_links.data) - int(afstand_rechts.data)
+      
+      
+
+      
+      
+        if (int(Verschil) > 9):
+          links=snelheid2   # hierdoor wordt de motor speed groter als de afstand groter is. Heb je niks aan, maar dient als voorbeeld.
+          rechts=snelheid1          
+
+        elif (int(Verschil) < -9):
+          links=snelheid1   # hierdoor wordt de motor speed groter als de afstand groter is. Heb je niks aan, maar dient als voorbeeld.
+          rechts=(snelheid2)
+
+        else:
+          links=(snelheid1)   # hierdoor wordt de motor speed groter als de afstand groter is. Heb je niks aan, maar dient als voorbeeld.
+          rechts=(snelheid1)
+        return SetLeftSpeed(links), SetRightSpeed(rechts)
+
+    ir_right = GetRightValue()
+    Right_waarde = ir_right.data
+    ir_left = GetLeftValue()
+    Left_waarde = ir_left.data
+    while int(Right_waarde) < 500:
+        ir_right = GetRightValue()
+        Right_waarde = ir_right.data
+        afstand_links = GetDistanceLeft()
+        afstand_rechts = GetDistanceRight()
+
+        random()
+    SetLeftSpeed(0)
+    SetRightSpeed(0)  
+    time.sleep(5)
+    SetLeftServo(55)
+    time.sleep(5)
+    
+    ir_left = GetLeftValue()
+    Left_waarde = ir_left.data
+    while int(Left_waarde) < 500:
+        afstand_links = GetDistanceLeft()
+        afstand_rechts = GetDistanceRight()
+        random()
+        ir_left = GetLeftValue()
+        Left_waarde = ir_left.data
+    print('exit code')
+    ir_left = GetLeftValue()       
+    Left_waarde = ir_left.data         
+    SetLeftSpeed(0)
+    SetRightSpeed(0)
+    time.sleep(5)
+    SetLeftServo(180) 
+    SetLeftSpeed(-60)
+    SetRightSpeed(-60)
+    time.sleep(1)
+    SetLeftSpeed(0)
+    SetRightSpeed(-60)
+    time.sleep(1)
+    SetLeftSpeed(0)
+    SetRightSpeed(0)
+    time.sleep(1)
+
+#eind random rijden, aluminium bereikt    
+    
+    
+    
+#      ir_left = GetLeftValue()       
+#      Left_waarde = ir_left.data            
+#      if int(Left_waarde) > 500:
+#        SetLeftSpeed(0)
+#        SetRightSpeed(0)
+#        time.sleep(5)
+#        SetLeftServo(180)                                                 
+    
+      
+#eind random rijden  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+def p_controller(meting, referentie, kp):
+    error1 = meting - referentie
+    if -6 < error1 < 6:
+      referentie = 32
+      error = meting - referentie
+    else:
+      referentie = 22
+      error = meting - referentie
+    output = kp * error               #max snelheid
+    if output > 80: 
+      output = 80
+    if output < -80:
+      output = -80
+           
+    print(error)
+    print(referentie)
+    print(output)
+    return output
+    
+def nodestart():
+    rp.init_node('wb2232_pythontestnode', anonymous=True)
+    rp.Timer(rp.Duration(0.5),distancecallback)
+    print('ok, wb2232_pythontestnode is gestart, je kunt hem stoppen met CTRL-c. De motoren stoppen dan niet, dat moet je nog zelf op de command line doen.')
+    rp.spin()
+
+if __name__ == '__main__':
+    nodestart()
