@@ -1121,8 +1121,8 @@ footer{
   align-items:center;
   justify-content:center;
   flex:none;
-  width:44px;
-  height:44px;
+  width:39px;
+  height:39px;
   border-radius:50%;
   background:#c0182f;
   border:2px solid #C69B3C;
@@ -1130,8 +1130,8 @@ footer{
 }
 
 .spec-star svg{
-  width:28px;
-  height:28px;
+  width:25px;
+  height:25px;
   fill:#F3D27E;
   display:block
 }
