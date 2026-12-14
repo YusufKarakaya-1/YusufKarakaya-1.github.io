@@ -1114,3 +1114,11 @@ footer{
     font-size:14.5px
   }
 }
+
+
+.spec-star{
+  font-size:24px;
+  line-height:1;
+  color:#E3C17A;
+  text-shadow:0 0 10px rgba(227,193,122,.45)
+}
