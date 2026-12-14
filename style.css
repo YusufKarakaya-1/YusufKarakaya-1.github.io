@@ -728,137 +728,170 @@ footer{
   }
 }
 
+
 /* =========================
    COURSE OVERVIEW
    ========================= */
 
-.degree-block{
-  margin-bottom:70px
-}
-
-.degree-head{
+.edu-intro{
   display:flex;
   flex-wrap:wrap;
-  align-items:baseline;
-  gap:6px 24px;
-  padding-bottom:22px;
-  border-bottom:2px solid #1E4A70;
-  margin-bottom:28px
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:18px 30px;
+  margin:-20px 0 30px
 }
 
-.degree-head .project-meta{
-  width:100%;
-  margin-bottom:0
+.edu-degrees{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:15px;
+  color:#444
 }
 
-.degree-head h3{
-  font-size:clamp(22px,2.6vw,30px);
-  line-height:1.2;
-  letter-spacing:-.03em;
+.edu-degrees span{
+  display:grid;
+  grid-template-columns:42px 1fr
+}
+
+.edu-degrees b{
   color:#1E4A70
 }
 
 .course-legend{
   display:flex;
-  gap:18px;
-  margin-left:auto;
-  font-size:12px;
-  color:#666
-}
-
-.course-legend span::before{
-  content:"";
-  display:inline-block;
-  width:9px;
-  height:9px;
-  margin-right:7px;
-  border-radius:50%;
-  vertical-align:middle
-}
-
-.legend-done::before{
-  background:#1E4A70
-}
-
-.legend-planned::before{
-  border:1.5px dashed #1E4A70
-}
-
-.course-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-  gap:16px;
-  align-items:start
-}
-
-.course-group{
-  border:1px solid var(--line);
-  background:#fff;
-  padding:24px 24px 20px;
-  border-top:3px solid #1E4A70;
-  transition:border-color .2s ease,box-shadow .2s ease
-}
-
-.course-group:hover{
-  box-shadow:0 6px 20px rgba(30,74,112,.08)
-}
-
-.course-group h3{
-  font-size:17px;
-  letter-spacing:-.015em;
-  margin-bottom:16px
-}
-
-.course-list{
-  list-style:none;
-  display:flex;
-  flex-direction:column;
+  flex-wrap:wrap;
   gap:8px
 }
 
-.course-list li{
-  position:relative;
-  padding:9px 12px 9px 30px;
-  background:var(--paper);
-  font-size:14px;
-  line-height:1.35;
-  color:#333
+.course-legend .course{
+  font-size:12.5px;
+  padding:6px 8px 6px 12px
 }
 
-.course-list li::before{
-  content:"";
-  position:absolute;
-  left:12px;
-  top:50%;
-  width:8px;
-  height:8px;
-  margin-top:-4px;
-  border-radius:50%;
-  background:#1E4A70
+.spec-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:20px;
+  align-items:start
 }
 
-.course-list li.planned{
+.spec-card{
   background:#fff;
-  border:1px dashed #c9d3dc;
-  color:#5d6b78
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 2px 6px rgba(0,0,0,.04);
+  transition:transform .2s ease,box-shadow .2s ease
 }
 
-.course-list li.planned::before{
-  background:none;
-  border:1.5px dashed #1E4A70
+.spec-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(0,0,0,.08)
+}
+
+.spec-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 20px;
+  background:var(--accent);
+  color:#fff
+}
+
+.spec-badge{
+  flex:none;
+  width:34px;
+  height:34px;
+  border-radius:9px;
+  background:rgba(255,255,255,.2);
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.04em
+}
+
+.spec-head h3{
+  font-size:15px;
+  font-weight:650;
+  letter-spacing:-.01em;
+  line-height:1.25
+}
+
+.spec-card .course-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:18px
+}
+
+.course{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 10px 11px 15px;
+  border-radius:10px;
+  font-size:15.5px;
+  font-weight:600;
+  line-height:1.3;
+  letter-spacing:-.005em;
+  transition:transform .15s ease
+}
+
+.course:hover{
+  transform:translateX(3px)
+}
+
+.course-level{
+  flex:none;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.1em;
+  padding:3px 7px;
+  border-radius:6px
+}
+
+.course.msc{
+  background:#1E4A70;
+  color:#fff
+}
+
+.course.msc .course-level{
+  background:rgba(255,255,255,.18);
+  color:#fff
+}
+
+.course.bsc{
+  background:#eef3f7;
+  color:#1d2b38;
+  border:1px solid #d6e1ea
+}
+
+.course.bsc .course-level{
+  background:#fff;
+  color:#1E4A70;
+  border:1px solid #d6e1ea
 }
 
 @media(max-width:560px){
-  .degree-block{
-    margin-bottom:50px
+  .edu-intro{
+    margin-top:-25px
   }
-  .course-grid{
-    grid-template-columns:1fr
+  .edu-degrees{
+    font-size:14px
   }
-  .course-group{
-    padding:20px 18px 16px
+  .spec-grid{
+    grid-template-columns:1fr;
+    gap:16px
   }
-  .course-legend{
-    margin-left:0
+  .spec-card .course-list{
+    padding:14px
+  }
+  .course{
+    font-size:15px
   }
 }
