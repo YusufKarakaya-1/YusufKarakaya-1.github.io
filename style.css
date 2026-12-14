@@ -1135,3 +1135,239 @@ footer{
   fill:#F3D27E;
   display:block
 }
+
+
+/* =========================
+   WORK EXPERIENCE TIMELINE
+   ========================= */
+
+.xp-timeline{
+  position:relative;
+  padding:10px 0 var(--pad) 46px
+}
+
+.xp-timeline::before{
+  content:"";
+  position:absolute;
+  left:11px;
+  top:20px;
+  bottom:var(--pad);
+  width:2px;
+  background:linear-gradient(#1E4A70,#d6dde3)
+}
+
+.xp-item{
+  position:relative;
+  margin-bottom:28px
+}
+
+.xp-dot{
+  position:absolute;
+  left:-44px;
+  top:34px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#fff;
+  border:3px solid #1E4A70
+}
+
+.xp-item.is-current .xp-dot{
+  background:#C69B3C;
+  border-color:#1E4A70;
+  box-shadow:0 0 0 6px rgba(198,155,60,.2)
+}
+
+.xp-card{
+  background:#fff;
+  border:1px solid #e3e3de;
+  border-radius:18px;
+  padding:30px 34px;
+  box-shadow:0 2px 10px rgba(0,0,0,.04);
+  transition:transform .2s ease,box-shadow .2s ease
+}
+
+.xp-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(0,0,0,.08)
+}
+
+.xp-item.is-current .xp-card{
+  border-left:6px solid #C69B3C
+}
+
+.xp-head{
+  display:flex;
+  align-items:center;
+  gap:18px
+}
+
+.xp-logo{
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:56px;
+  height:56px;
+  border-radius:14px;
+  background:var(--c);
+  color:#fff;
+  font-weight:750;
+  font-size:18px;
+  letter-spacing:.02em
+}
+
+.xp-title{
+  flex:1;
+  min-width:0
+}
+
+.xp-title h2{
+  font-size:clamp(21px,2.2vw,27px);
+  letter-spacing:-.025em;
+  line-height:1.2
+}
+
+.xp-company{
+  margin-top:4px;
+  font-size:16px;
+  font-weight:600;
+  color:#1E4A70
+}
+
+.xp-company span{
+  margin-left:6px;
+  font-weight:400;
+  color:#7a8794
+}
+
+.xp-meta{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:8px
+}
+
+.xp-date{
+  font-size:13px;
+  font-weight:600;
+  color:#4a535d;
+  background:#f1f3f5;
+  padding:6px 12px;
+  border-radius:999px;
+  white-space:nowrap
+}
+
+.xp-now{
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#6e1526;
+  background:#fbf1f2;
+  border:1px solid #e9c9ce;
+  padding:4px 10px;
+  border-radius:999px
+}
+
+.xp-desc{
+  margin-top:20px;
+  font-size:16.5px;
+  line-height:1.6;
+  color:#333
+}
+
+.xp-points{
+  list-style:none;
+  margin-top:16px;
+  display:grid;
+  gap:10px
+}
+
+.xp-points li{
+  position:relative;
+  padding-left:24px;
+  color:#444;
+  line-height:1.5
+}
+
+.xp-points li::before{
+  content:"";
+  position:absolute;
+  left:2px;
+  top:.55em;
+  width:9px;
+  height:9px;
+  border-radius:2px;
+  background:#C69B3C;
+  transform:rotate(45deg)
+}
+
+.xp-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:22px
+}
+
+.xp-tags span{
+  font-size:13px;
+  font-weight:600;
+  color:#1E4A70;
+  background:#eef3f7;
+  border:1px solid #d6e1ea;
+  padding:6px 12px;
+  border-radius:8px
+}
+
+@media(max-width:560px){
+  .xp-timeline{
+    padding-left:30px
+  }
+  .xp-timeline::before{
+    left:6px
+  }
+  .xp-dot{
+    left:-33px;
+    width:16px;
+    height:16px;
+    top:28px
+  }
+  .xp-card{
+    padding:22px 20px
+  }
+  .xp-head{
+    flex-wrap:wrap;
+    gap:14px
+  }
+  .xp-logo{
+    width:46px;
+    height:46px;
+    font-size:15px
+  }
+  .xp-meta{
+    width:100%;
+    flex-direction:row;
+    align-items:center;
+    justify-content:flex-start
+  }
+  .xp-desc{
+    font-size:15.5px
+  }
+  .email-link{
+    font-size:clamp(18px,5.6vw,25px);
+    word-break:break-all
+  }
+}
+
+/* home headline is a full sentence: keep it to ~3 lines */
+.hero h1{
+  font-size:clamp(34px,4.2vw,56px);
+  line-height:1.06;
+  letter-spacing:-.045em
+}
+
+@media(max-width:560px){
+  .hero h1{
+    font-size:34px
+  }
+}
