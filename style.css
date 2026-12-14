@@ -925,7 +925,7 @@ footer{
 .focus-branches{
   display:block;
   width:100%;
-  height:100px;
+  height:130px;
   overflow:visible
 }
 
@@ -1018,7 +1018,7 @@ footer{
     height:calc(50% + 13px);
     border-left:2px solid #1E4A70;
     border-bottom:2px solid #1E4A70;
-    border-bottom-left-radius:22px;
+    border-bottom-left-radius:60px 100%;
     box-sizing:border-box
   }
   .focus-grid article:first-child h3::before{
