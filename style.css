@@ -922,39 +922,32 @@ footer{
   background:#fff
 }
 
-.focus-title-box::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  bottom:-36px;
-  width:2px;
-  height:36px;
-  margin-left:-1px;
-  background:#1E4A70
+.focus-branches{
+  display:block;
+  width:100%;
+  height:100px;
+  overflow:visible
+}
+
+.focus-branches path{
+  fill:none;
+  stroke:#1E4A70;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  vector-effect:non-scaling-stroke
 }
 
 .focus-grid{
   position:relative;
-  margin-top:72px;
   border-top:none;
   border-bottom:none;
-  gap:14px
-}
-
-/* horizontal branch bar from first to last column centre */
-.focus-grid::before{
-  content:"";
-  position:absolute;
-  top:-36px;
-  left:calc(10% - 5.6px);
-  right:calc(10% - 5.6px);
-  height:2px;
-  background:#1E4A70
+  gap:0
 }
 
 .focus-grid article{
   position:relative;
   min-height:170px;
+  margin:0 7px;
   border:1px solid var(--line);
   border-top:3px solid #1E4A70;
   background:#fff
@@ -964,41 +957,33 @@ footer{
   border-right:1px solid var(--line)
 }
 
-/* vertical drop into each sub-discipline */
-.focus-grid article::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:-37px;
-  width:2px;
-  height:34px;
-  margin-left:-1px;
-  background:#1E4A70
-}
-
 .focus-grid article:hover{
   border-color:#1E4A70
 }
 
-/* tablet + phone: vertical tree with trunk on the left */
+/* tablet + phone: vertical tree, curved twigs off a trunk on the left */
 @media(max-width:850px){
+  .focus-branches{
+    display:none
+  }
   .focus-title-box::after{
+    content:"";
+    position:absolute;
     left:23px;
-    margin-left:0;
     bottom:-29px;
-    height:29px
+    width:2px;
+    height:29px;
+    background:#1E4A70
   }
   .focus-grid{
     grid-template-columns:1fr;
     margin:28px 0 0 52px;
     gap:12px
   }
-  .focus-grid::before{
-    display:none
-  }
   .focus-grid article,
   .focus-grid article:nth-child(odd),
   .focus-grid article:nth-child(even){
+    margin:0;
     min-height:0;
     padding:20px 22px;
     border:1px solid var(--line);
@@ -1007,22 +992,37 @@ footer{
   .focus-grid h3{
     margin-top:10px
   }
-  /* trunk segment + horizontal branch for each item */
+  /* trunk segment */
   .focus-grid article::after{
+    content:"";
+    position:absolute;
     left:-31px;
     top:-13px;
     bottom:-1px;
-    width:28px;
-    height:auto;
-    margin-left:0;
-    background:linear-gradient(#1E4A70,#1E4A70) no-repeat left top/2px 100%,
-               linear-gradient(#1E4A70,#1E4A70) no-repeat left 50%/100% 2px
+    width:2px;
+    background:#1E4A70
   }
   .focus-grid article:first-child::after{
     top:-28px
   }
   .focus-grid article:last-child::after{
-    background:linear-gradient(#1E4A70,#1E4A70) no-repeat left top/2px 50%,
-               linear-gradient(#1E4A70,#1E4A70) no-repeat left 50%/100% 2px
+    display:none
+  }
+  /* curved twig into the card */
+  .focus-grid h3::before{
+    content:"";
+    position:absolute;
+    left:-31px;
+    top:-13px;
+    width:28px;
+    height:calc(50% + 13px);
+    border-left:2px solid #1E4A70;
+    border-bottom:2px solid #1E4A70;
+    border-bottom-left-radius:22px;
+    box-sizing:border-box
+  }
+  .focus-grid article:first-child h3::before{
+    top:-28px;
+    height:calc(50% + 28px)
   }
 }
