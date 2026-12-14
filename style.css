@@ -852,33 +852,39 @@ footer{
 
 .course-level{
   flex:none;
-  font-size:10.5px;
+  font-size:11px;
   font-weight:750;
   letter-spacing:.12em;
-  padding:4px 8px;
-  border-radius:6px
+  padding:5px 10px;
+  border-radius:7px
+}
+
+.course.msc,
+.course.bsc{
+  background:#fff;
+  color:#1d2b38;
+  border:1px solid #e3e3de
 }
 
 .course.msc{
-  background:linear-gradient(135deg,#1b2530 0%,#2c3b4b 100%);
-  border-left-color:#d4a63a;
-  color:#fff
-}
-
-.course.msc .course-level{
-  background:rgba(212,166,58,.18);
-  color:#e8c36a
+  border-left:5px solid #C69B3C
 }
 
 .course.bsc{
-  background:#ecebe5;
-  border-left-color:#9aa3ad;
-  color:#1f2328
+  border-left:5px solid #aab3bd
+}
+
+.course.msc .course-level{
+  background:#6e1526;
+  color:#EBCB85;
+  border:1.5px solid #C69B3C;
+  box-shadow:inset 0 0 0 1px rgba(235,203,133,.15)
 }
 
 .course.bsc .course-level{
-  background:#dedcd4;
-  color:#4a535d
+  background:#243b53;
+  color:#E4E8EC;
+  border:1.5px solid #9aa5b1
 }
 
 @media(max-width:560px){
