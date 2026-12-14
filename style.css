@@ -1117,15 +1117,21 @@ footer{
 
 
 .spec-star{
-  display:inline-grid;
-  place-items:center;
-  width:40px;
-  height:40px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  width:44px;
+  height:44px;
   border-radius:50%;
   background:#c0182f;
   border:2px solid #C69B3C;
-  color:#F3D27E;
-  font-size:23px;
-  line-height:1;
   box-shadow:0 0 0 3px rgba(198,155,60,.18)
+}
+
+.spec-star svg{
+  width:28px;
+  height:28px;
+  fill:#F3D27E;
+  display:block
 }
