@@ -1371,3 +1371,23 @@ footer{
     font-size:34px
   }
 }
+
+
+.contact-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+  margin-top:36px
+}
+
+.contact-actions .button{
+  cursor:pointer;
+  font:inherit;
+  font-size:14px
+}
+
+.copy-status{
+  font-size:13px;
+  color:#2a7f62
+}
