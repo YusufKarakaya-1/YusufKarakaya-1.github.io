@@ -151,12 +151,12 @@
 
   <div class="project-body">
 
-    <p class="project-meta">PERSONAL PROJECT · 2026 · ROBOTICS</p>
+    <p class="project-meta">HOBBY PROJECT · 2026 · ROBOTICS</p>
 
     <h2>Training a Robot Arm with Machine Learning</h2>
 
     <p>
-      In this project, I trained a robot arm to pick up cubes and place them in a bin.
+      In this hobby project, I trained a robot arm to pick up cubes and place them in a bin.
       The arm uses camera images to decide how to move and learned the task from
       demonstrations that I gave by teleoperation.
     </p>
@@ -166,6 +166,8 @@
       <span>Imitation Learning</span>
       <span>Teleoperation</span>
       <span>Computer Vision</span>
+      <span>PID Control</span>
+      <span>LeRobot</span>
       <span>Robot Manipulation</span>
       <span>Python</span>
     </div>
@@ -182,8 +184,13 @@
     <div>
       <h3>Problem</h3>
       <p>
-        Picking up a cube is easy for a human, but difficult to program for a robot. The
-        cube is not always at the same place, so a fixed sequence of movements does not
+        Many new machine learning techniques for robotics are emerging. I wanted to
+        experiment with them myself and find out how a robot can learn a task.
+      </p>
+
+      <p>
+        As a test case, I chose picking up a cube. This is easy for a human, but difficult to
+        program for a robot. The cube is not always at the same place, so a fixed sequence of movements does not
         work. The robot has to see where the cube is and adapt its movement to it.
       </p>
     </div>
@@ -197,9 +204,16 @@
       </p>
 
       <p>
-        I then trained a machine learning model on these demonstrations. The model uses the
-        camera images to control the follower arm, which grabs the cube and drops it in
-        the bin without my help.
+        With the open-source library LeRobot, I then trained a machine learning model on
+        these demonstrations. The follower arm now grabs the cube and drops it in the bin
+        without my help.
+      </p>
+
+      <p>
+        The control has two layers. The model looks at the camera images and joint positions
+        and decides the next target position of each joint. A PID position controller in
+        each servo motor then moves the joint to that target. During teleoperation, the
+        leader arm provides these targets instead of the model.
       </p>
     </div>
 
