@@ -8,7 +8,51 @@
 <body>
 <header class="site-header"><div class="container nav"><a class="logo" href="index.html">Yusuf Karakaya</a><button class="menu-toggle" aria-label="Open menu">☰</button><nav class="nav-links"><a href="index.html">About Me</a><a href="education.html">Education</a><a href="projects.html">Projects</a><a href="experience.html">Work Experience</a><a class="active" href="contact.html">Contact</a></nav></div></header>
 <main>
-<section class="contact-page container"><p class="eyebrow">CONTACT</p><h1>Let's connect.</h1><p class="lead">Feel free to reach out about internships, projects or anything in high-tech engineering.</p><a class="email-link" href="mailto:Y.Karakaya-1@student.tudelft.nl">Y.Karakaya-1@student.tudelft.nl</a><div class="contact-actions"><button type="button" class="button button-dark copy-email" data-email="Y.Karakaya-1@student.tudelft.nl">Copy email address</button><a class="button button-light" href="mailto:Y.Karakaya-1@student.tudelft.nl">Open in mail app</a><span class="copy-status" aria-live="polite"></span></div></section>
+<section class="contact-page container">
+  <p class="eyebrow">CONTACT</p>
+  <h1>Let's connect.</h1>
+  <p class="lead">Thank you for visiting my website. Feel free to send me a message about internships, projects or anything in high-tech engineering. I am happy to hear from you.</p>
+
+  <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+    <input type="hidden" name="subject" value="New message via portfolio website">
+    <input type="hidden" name="from_name" value="Portfolio website">
+    <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="form-field">
+      <label for="cf-name">Name</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+    </div>
+    <div class="form-field">
+      <label for="cf-email">Your email address</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="150" required>
+    </div>
+    <div class="form-field">
+      <label for="cf-org">Company or organisation <span>(optional)</span></label>
+      <input id="cf-org" name="organisation" type="text" autocomplete="organization" maxlength="150">
+    </div>
+    <div class="form-field">
+      <label for="cf-reason">Reason for contact</label>
+      <select id="cf-reason" name="reason" required>
+        <option value="" selected disabled>Please choose</option>
+        <option>Internship or graduation project</option>
+        <option>Job opportunity</option>
+        <option>Question about a project</option>
+        <option>Collaboration</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-field form-wide">
+      <label for="cf-message">Message</label>
+      <textarea id="cf-message" name="message" rows="7" maxlength="4000" required></textarea>
+    </div>
+    <div class="form-wide form-end">
+      <button type="submit" class="button button-dark">Send message</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="form-wide form-note">Your details are only used to reply to your message. The form is delivered to my inbox by Web3Forms.</p>
+  </form>
+</section>
 </main>
 <footer><div class="container footer-inner"><span>© 2026 Yusuf Karakaya</span><a href="index.html">About Me</a></div></footer>
 <script src="script.js"></script>

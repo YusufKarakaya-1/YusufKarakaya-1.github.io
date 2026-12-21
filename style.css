@@ -1396,21 +1396,101 @@ footer{
 }
 
 
-.contact-actions{
+.contact-form{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px 24px;
+  max-width:760px;
+  margin-top:48px
+}
+
+.form-wide{
+  grid-column:1/-1
+}
+
+.form-field label{
+  display:block;
+  margin-bottom:8px;
+  font-size:13px;
+  font-weight:600
+}
+
+.form-field label span{
+  font-weight:400;
+  color:var(--muted)
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea{
+  width:100%;
+  padding:12px 14px;
+  border:1px solid #8d8d88;
+  border-radius:0;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+  font-size:16px
+}
+
+.form-field input,
+.form-field select{
+  height:48px
+}
+
+.form-field textarea{
+  display:block;
+  resize:vertical
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus{
+  outline:2px solid #3B6F95;
+  outline-offset:1px
+}
+
+.form-end{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:12px;
-  margin-top:36px
+  gap:16px
 }
 
-.contact-actions .button{
+.form-end .button{
   cursor:pointer;
   font:inherit;
   font-size:14px
 }
 
-.copy-status{
-  font-size:13px;
-  color:#2a7f62
+.form-end .button:disabled{
+  opacity:.6;
+  cursor:default
+}
+
+.form-status{
+  font-size:14px
+}
+
+.form-status.is-ok{
+  color:#1f6b51
+}
+
+.form-status.is-error{
+  color:#a12b2b
+}
+
+.form-note{
+  font-size:12px;
+  color:var(--muted)
+}
+
+.form-trap{
+  display:none
+}
+
+@media (max-width:640px){
+  .contact-form{
+    grid-template-columns:1fr
+  }
 }

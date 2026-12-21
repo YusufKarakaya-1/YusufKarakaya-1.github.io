@@ -8,24 +8,38 @@ if (menuButton && nav) {
 }
 
 
-// Copy email (mailto links do nothing on computers without a mail app)
-document.querySelectorAll('.copy-email').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    const email = btn.dataset.email;
-    const status = btn.parentElement.querySelector('.copy-status');
+// Contact form: send in the background and show the result on the page
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+  const button = contactForm.querySelector('button[type="submit"]');
+  const status = contactForm.querySelector('.form-status');
+  contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(contactForm));
+    data.subject = `Website: ${data.reason} (${data.name})`;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.className = 'form-status';
+    status.textContent = '';
     try {
-      await navigator.clipboard.writeText(email);
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message);
+      contactForm.reset();
+      status.classList.add('is-ok');
+      status.textContent = 'Thank you for your message. I will get back to you as soon as possible.';
     } catch (e) {
-      const t = document.createElement('textarea');
-      t.value = email; document.body.appendChild(t); t.select();
-      try { document.execCommand('copy'); } catch (_) {}
-      t.remove();
+      status.classList.add('is-error');
+      status.textContent = 'Sorry, your message could not be sent. Please try again in a moment.';
     }
-    btn.textContent = 'Copied ✓';
-    if (status) status.textContent = 'Email address copied to clipboard';
-    setTimeout(() => { btn.textContent = 'Copy email address'; if (status) status.textContent = ''; }, 2200);
+    button.disabled = false;
+    button.textContent = 'Send message';
   });
-});
+}
 
 
 // Project videos: load and play only while visible
