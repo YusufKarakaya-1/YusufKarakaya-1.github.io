@@ -420,6 +420,14 @@ td:first-child{
   display: block;
 }
 
+.project-media video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #111;
+}
+
 .media-placeholder {
   min-height: 0;
   width: 100%;

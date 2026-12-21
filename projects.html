@@ -135,6 +135,94 @@
   <div class="project-media">
 
     <figure>
+      <video
+        class="autoplay-video"
+        src="assets/projects/robot-arm.mp4"
+        poster="assets/projects/robot-arm-poster.jpg"
+        aria-label="Robot arm picking up a cube and placing it in a bin"
+        muted loop playsinline controls preload="none"
+      ></video>
+      <figcaption>
+        The trained robot arm picks up a cube and places it in the bin autonomously.
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <div class="project-body">
+
+    <p class="project-meta">PERSONAL PROJECT · 2026 · ROBOTICS</p>
+
+    <h2>Training a Robot Arm with Machine Learning</h2>
+
+    <p>
+      In this project, I trained a robot arm to pick up cubes and place them in a bin.
+      The arm uses camera images to decide how to move and learned the task from
+      demonstrations that I gave by teleoperation.
+    </p>
+
+    <div class="project-tags">
+      <span>Machine Learning</span>
+      <span>Imitation Learning</span>
+      <span>Teleoperation</span>
+      <span>Computer Vision</span>
+      <span>Robot Manipulation</span>
+      <span>Python</span>
+    </div>
+
+  </div>
+
+</article>
+
+
+<section class="project-template">
+
+  <div class="template-grid">
+
+    <div>
+      <h3>Problem</h3>
+      <p>
+        Picking up a cube is easy for a human, but difficult to program for a robot. The
+        cube is not always at the same place, so a fixed sequence of movements does not
+        work. The robot has to see where the cube is and adapt its movement to it.
+      </p>
+    </div>
+
+    <div>
+      <h3>Solution</h3>
+      <p>
+        I used two arms: a leader arm that I move by hand and a follower arm that copies the
+        movement. In this way, I demonstrated the task while recording the joint positions
+        and the images of a front and a side camera.
+      </p>
+
+      <p>
+        I then trained a machine learning model on these demonstrations. The model uses the
+        camera images to control the follower arm, which grabs the cube and drops it in
+        the bin without my help.
+      </p>
+    </div>
+
+    <div>
+      <h3>Gained Engineering Insight</h3>
+      <p>
+        The main insight I gained from this project was that a robot can learn a task from
+        examples instead of programmed movements. This moves the engineering work from
+        writing motion code to collecting good demonstrations and choosing camera positions
+        that clearly show the cube, gripper and bin.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<article class="project-card">
+
+  <div class="project-media">
+
+    <figure>
       <img
         src="assets/projects/Robotica-CAD.png"
         alt="Autonomous sorting robot"

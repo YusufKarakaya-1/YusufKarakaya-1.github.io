@@ -26,3 +26,17 @@ document.querySelectorAll('.copy-email').forEach(btn => {
     setTimeout(() => { btn.textContent = 'Copy email address'; if (status) status.textContent = ''; }, 2200);
   });
 });
+
+
+// Project videos: load and play only while visible
+const videos = document.querySelectorAll('.autoplay-video');
+if (videos.length && 'IntersectionObserver' in window &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    });
+  }, { threshold: 0.4 });
+  videos.forEach(v => observer.observe(v));
+}
