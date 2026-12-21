@@ -168,6 +168,21 @@ img,video{
   margin-top:8px
 }
 
+/* Portrait images: narrower, so they stay level with the text */
+.project-media-tall {
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.project-media-tall figure {
+  flex: 0 1 205px;
+  margin: 0;
+}
+
+.project-media-tall img {
+  width: 100%;
+}
+
 .project-media figcaption {
   margin-top: 0.55rem;
   padding-left: 0.2rem;
