@@ -153,7 +153,7 @@
 
     <p class="project-meta">HOBBY PROJECT · 2026 · ROBOTICS</p>
 
-    <h2>Training a Robot Arm with Machine Learning</h2>
+    <h2>Automating a Pick-and-Place Task with Machine Learning</h2>
 
     <p>
       In this hobby project, I trained a robot arm to pick up cubes and place them in a bin.
@@ -163,12 +163,12 @@
 
     <div class="project-tags">
       <span>Machine Learning</span>
-      <span>Imitation Learning</span>
+      <span>Imitation Learning (ACT)</span>
       <span>Teleoperation</span>
       <span>Computer Vision</span>
-      <span>PID Control</span>
+      <span>System Engineering</span>
       <span>LeRobot</span>
-      <span>Robot Manipulation</span>
+      <span>3D Printing</span>
       <span>Python</span>
     </div>
 
@@ -198,32 +198,41 @@
     <div>
       <h3>Solution</h3>
       <p>
-        I used two arms: a leader arm that I move by hand and a follower arm that copies the
-        movement. In this way, I demonstrated the task while recording the joint positions
-        and the images of a front and a side camera.
+        I built the complete system myself: I 3D-printed the parts, connected the electronics
+        and cables, set up the table with the cameras and adapted the code of the open-source
+        library LeRobot to my setup.
       </p>
 
       <p>
-        With the open-source library LeRobot, I then trained a machine learning model on
-        these demonstrations. The follower arm now grabs the cube and drops it in the bin
-        without my help.
+        I move a leader arm by hand and the follower arm copies the movement. In this way, I
+        recorded 50 demonstrations with a front and a side camera. I then trained an ACT
+        model (Action Chunking with Transformers) on my own laptop for 24 hours.
       </p>
 
       <p>
-        The control has two layers. The model looks at the camera images and joint positions
-        and decides the next target position of each joint. A PID position controller in
-        each servo motor then moves the joint to that target. During teleoperation, the
-        leader arm provides these targets instead of the model.
+        The model uses the camera images and joint positions to decide the next target
+        position of each joint. A PID position controller in each servo motor then moves the
+        joint to that target.
+      </p>
+
+      <p>
+        The robot now succeeds in about 4 out of 5 attempts, also when the cube or the bin is
+        moved within the area that the cameras cover.
       </p>
     </div>
 
     <div>
       <h3>Gained Engineering Insight</h3>
       <p>
-        The main insight I gained from this project was that a robot can learn a task from
-        examples instead of programmed movements. This moves the engineering work from
-        writing motion code to collecting good demonstrations and choosing camera positions
-        that clearly show the cube, gripper and bin.
+        The main insight I gained from this project was how much camera vision determines
+        what the robot can do. The two cameras cover a triangular area on the table and the
+        robot only works reliably inside it. So, camera placement is a design choice that
+        sets the working range.
+      </p>
+
+      <p>
+        I also gained experience in system engineering. The mechanics, electronics, cameras,
+        code and training data all have to work together before the robot can learn a task.
       </p>
     </div>
 
