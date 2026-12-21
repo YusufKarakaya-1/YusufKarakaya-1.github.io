@@ -384,7 +384,7 @@
 
     <p>
       This materials science project involved the concept design of a single-stage rocket
-      that brings a 100 kg satellite to an altitude of 650 km. The focus was on choosing
+      that brings a 100 kg payload to an altitude of 650 km. The focus was on choosing
       materials and manufacturing processes for space applications.
     </p>
 
@@ -427,8 +427,14 @@
 
       <p>
         The SolidWorks model has a launch mass of 5193 kg, of which 4417 kg is methane and
-        liquid oxygen. We used these masses in a simplified Python flight simulation with
-        idealized engine performance.
+        liquid oxygen. From the rocket equation and a thrust-to-weight ratio of about 2.1,
+        we set the required thrust at 107 kN with a burn time of about 214 seconds.
+      </p>
+
+      <p>
+        We then simulated the flight dynamics in Python with thrust, gravity, air drag and
+        the decreasing fuel mass, using idealized engine performance. This gave us the
+        altitude, velocity and acceleration of the rocket over time.
       </p>
     </div>
 
@@ -438,6 +444,11 @@
         The main insight I gained from this project was how to design for space
         applications. Material, shape, manufacturing process and mass cannot be chosen
         separately: each choice affects the others and the amount of fuel needed.
+      </p>
+
+      <p>
+        I also learned to work with tight tolerances. With tank walls of only 0.5 mm and a
+        strict mass budget, there is very little room for error.
       </p>
     </div>
 
