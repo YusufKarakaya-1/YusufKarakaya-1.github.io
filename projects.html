@@ -17,6 +17,121 @@
 
     <figure>
       <img
+        src="assets/projects/cubesat-section.jpg"
+        alt="Section view of the preliminary balancing motor in its housing"
+      >
+      <figcaption>
+        Preliminary team design: section view of the balancing motor in its housing.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="assets/projects/cubesat-housing.jpg"
+        alt="Ring-shaped lightweight motor housing of the final design"
+      >
+      <figcaption>
+        Final team design: a lighter, ring-shaped housing.
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <div class="project-body">
+
+    <p class="project-meta">MSC TEAM PROJECT · 2026 · TU DELFT · PRECISION MECHANISM DESIGN</p>
+
+    <h2>Balancing a Laser Pointing Mechanism for a CubeSat</h2>
+
+    <p>
+      CubeCAT is a small laser communication terminal for satellites. It aims its laser by
+      rotating two prisms, but every rotation also pushes back on the satellite. In a team of
+      seven, we designed the subsystem that cancels this reaction torque.
+    </p>
+
+    <div class="project-tags">
+      <span>Precision Mechanisms</span>
+      <span>Dynamic Balancing</span>
+      <span>Concept Design</span>
+      <span>Thermomechanical Analysis</span>
+      <span>FEM -> SolidWorks</span>
+      <span>Space Systems</span>
+    </div>
+
+  </div>
+
+</article>
+
+
+<section class="project-template">
+
+  <div class="template-grid">
+
+    <div>
+      <h3>Problem</h3>
+      <p>
+        A satellite floats freely, so a rotating part inside it makes the rest of the satellite
+        rotate the other way. For a laser link, this directly reduces the pointing accuracy.
+      </p>
+
+      <p>
+        The balancing system also has to be small and light. Our first detailed design weighed
+        594 g, while the original budget for this subsystem was only 210 g.
+      </p>
+    </div>
+
+    <div>
+      <h3>Solution</h3>
+      <p>
+        The final design uses one extra frameless motor on the same axis as the prisms. It
+        accelerates in the opposite direction, so that its rotor cancels the reaction torque.
+        By using the inertia of the rotor itself instead of a separate tungsten mass, the
+        estimated mass dropped to about 92 g. The estimated power is 0.8 W.
+      </p>
+
+      <p>
+        My part was one of the three concepts and the thermomechanical simulations. In my
+        concept, the actuator itself serves as the balancing mass. The team chose
+        an actively controlled concept, because it needs no mechanical connection to the prisms.
+      </p>
+
+      <p>
+        In SolidWorks, I simulated the design at −45 °C and 85 °C. The final housing shrinks or
+        expands by about 10 to 12 µm at these extremes.
+      </p>
+    </div>
+
+    <div>
+      <h3>Gained Engineering Insight</h3>
+      <p>
+        Gears can make a balancing mechanism lighter, but their backlash reduces the pointing
+        accuracy. This is why I replaced the gears in my concept with a direct drive.
+      </p>
+
+      <p>
+        The project also showed that a subsystem cannot be designed on its own. The choice of
+        the actuation team for a direct drive around the prisms largely determined which
+        balancing concept was practical.
+      </p>
+
+      <p>
+        The result is a design study, not a tested product. The controller still has to be
+        designed, and we estimated that limited encoder resolution leaves about 1 µNm of the
+        13.6 µNm reaction torque uncancelled.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<article class="project-card">
+
+  <div class="project-media">
+
+    <figure>
+      <img
         src="assets/projects/bep-picture.png"
         alt="Torsionally reinforced leaf springs"
       >
