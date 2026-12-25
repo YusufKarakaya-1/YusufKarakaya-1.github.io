@@ -428,6 +428,30 @@ td:first-child{
   background: #111;
 }
 
+/* Four images in a 2 x 2 grid */
+.project-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+  align-content: start;
+  align-items: end;
+}
+
+.project-media-grid figure {
+  margin: 0;
+  align-self: start;
+}
+
+.project-media-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.project-media-grid figure:nth-child(n+3) img {
+  aspect-ratio: 4 / 3;
+}
+
 .media-placeholder {
   min-height: 0;
   width: 100%;

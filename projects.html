@@ -13,25 +13,45 @@
 
 <article class="project-card">
 
-  <div class="project-media">
+  <div class="project-media project-media-grid">
 
     <figure>
       <img
-        src="assets/projects/cubesat-section.jpg"
-        alt="Section view of the preliminary balancing motor in its housing"
+        src="assets/projects/cubesat-exploded.jpg"
+        alt="Exploded CAD render of the prism drive with motor, bearing and prisms"
       >
       <figcaption>
-        Preliminary team design: section view of the balancing motor in its housing.
+        Prism drive, exploded view (prism drive group).
       </figcaption>
     </figure>
 
     <figure>
       <img
-        src="assets/projects/cubesat-housing.jpg"
-        alt="Ring-shaped lightweight motor housing of the final design"
+        src="assets/projects/cubesat-prism-drive.jpg"
+        alt="Section render of the prism drive showing two wedge prisms between motors and bearings"
       >
       <figcaption>
-        Final team design: a lighter, ring-shaped housing.
+        Section view: the two prisms (blue) steer the laser beam.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="assets/projects/cubesat-thermal.jpg"
+        alt="SolidWorks stress plot of the ring-shaped balancing motor housing at 85 degrees Celsius"
+      >
+      <figcaption>
+        My thermal stress simulation of the balancing motor housing at 85 °C.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="assets/projects/cubesat-mount.jpg"
+        alt="CAD render of the ring mount with flexures and locking units"
+      >
+      <figcaption>
+        Mount with flexures and locking units (isolation group).
       </figcaption>
     </figure>
 
@@ -45,8 +65,8 @@
 
     <p>
       CubeCAT is a small laser communication terminal for satellites. It aims its laser by
-      rotating two prisms, but every rotation also pushes back on the satellite. In a team of
-      seven, we designed the subsystem that cancels this reaction torque.
+      rotating two prisms. As one team split into three groups, we designed the mechanism that
+      points the laser. My group of seven made sure that its movement does not disturb the satellite.
     </p>
 
     <div class="project-tags">
@@ -55,7 +75,7 @@
       <span>Concept Design</span>
       <span>Thermomechanical Analysis</span>
       <span>FEM -> SolidWorks</span>
-      <span>Space Systems</span>
+      <span>System Engineering</span>
     </div>
 
     <div class="project-links">
@@ -85,27 +105,29 @@
       </p>
 
       <p>
-        The balancing system also has to be small and light. Our first detailed design weighed
-        594 g, while the original budget for this subsystem was only 210 g.
+        The whole mechanism also has to survive the launch, while staying below 700 g and 10 W.
+        These requirements influence each other, so no part could be designed on its own.
       </p>
     </div>
 
     <div>
       <h3>Solution</h3>
       <p>
-        The final design uses one extra frameless motor on the same axis as the prisms. It
-        accelerates in the opposite direction, so that its rotor cancels the reaction torque.
-        By using the inertia of the rotor itself instead of a separate tungsten mass, the
-        estimated mass dropped to about 92 g. The estimated power is 0.8 W.
+        We split the work into three subsystems: the prism drive that steers the laser, the dynamic
+        balancing that cancels the reaction torque, and the isolation that protects everything
+        against launch vibrations and radiation.
       </p>
 
       <p>
-        My part was one of the three concepts and the thermomechanical simulations. In my
-        concept, the actuator itself serves as the balancing mass. The team chose
-        an actively controlled concept, because it needs no mechanical connection to the prisms.
+        I worked on the dynamic balancing. We placed an extra motor on the same axis as the prisms,
+        which accelerates in the opposite direction. Our first detailed design weighed 594 g. By using
+        the inertia of the rotor itself instead of a separate tungsten mass, the estimated mass
+        dropped to about 92 g.
       </p>
 
       <p>
+        My own part was one of the three balancing concepts and the thermomechanical simulations.
+        The team chose a different concept, because it needs no mechanical connection to the prisms.
         In SolidWorks, I simulated the design at −45 °C and 85 °C. The final housing shrinks or
         expands by about 10 to 12 µm at these extremes.
       </p>
@@ -114,20 +136,25 @@
     <div>
       <h3>Gained Engineering Insight</h3>
       <p>
-        Gears can make a balancing mechanism lighter, but their backlash reduces the pointing
-        accuracy. This is why I replaced the gears in my concept with a direct drive.
+        The main insight I gained from this project was the value of system engineering. The start
+        was chaotic: three groups were designing parts that depended on each other, and a choice in one
+        group could change the design of another.
       </p>
 
       <p>
-        The project also showed that a subsystem cannot be designed on its own. The choice of
-        the actuation team for a direct drive around the prisms largely determined which
-        balancing concept was practical.
+        Later on, we figured it out. Each group had a clear role and its own budget for mass, power,
+        volume and pointing error, and we aligned the parts where the subsystems meet. For example,
+        we used the same motor as the prism drive group, which made the whole system simpler.
       </p>
 
       <p>
-        The result is a design study, not a tested product. The controller still has to be
-        designed, and we estimated that limited encoder resolution leaves about 1 µNm of the
-        13.6 µNm reaction torque uncancelled.
+        I also learned that a good concept on its own is not enough. It has to fit the rest of the
+        system.
+      </p>
+
+      <p>
+        The result is a design study, not a tested product. The controller still has to be designed
+        before we know how much of the reaction torque is really cancelled.
       </p>
     </div>
 
