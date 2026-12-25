@@ -44,9 +44,8 @@
     <h2>Precision Laser Pointing for Satellite Communication</h2>
 
     <p>
-      CubeCAT is a small laser communication terminal for satellites. It aims its laser by
-      rotating two prisms. As one team split into three groups, we designed the mechanism that
-      points the laser. My group of seven made sure that its movement does not disturb the satellite.
+      As a team, we designed the mechanism that aims the laser of CubeCAT, a small communication
+      terminal for satellites. My group made sure that its movement does not disturb the satellite.
     </p>
 
     <div class="project-tags">
@@ -80,78 +79,41 @@
     <div>
       <h3>Problem</h3>
       <p>
-        We depend on satellites every day, for example for navigation, communication and weather
-        forecasts. The amount of data they send keeps growing, while radio links are reaching
-        their limits. A laser link can carry more data, and its narrow beam is harder to intercept.
+        Laser links can carry more data than radio and are harder to intercept. This matters now
+        that Europe is building its own secure satellite network, IRIS².
       </p>
 
       <p>
-        This is especially relevant right now, because Europe wants to depend less on others for
-        secure communication and is building its own satellite network, IRIS². The Dutch research
-        organisation TNO developed CubeCAT and is studying laser links for this network.
-      </p>
-
-      <p>
-        But a narrow beam must also be aimed very precisely, and that is difficult in space.
-        A satellite floats freely, so a rotating part inside it makes the rest of the satellite
-        rotate the other way. For a laser link, this directly reduces the pointing accuracy.
-      </p>
-
-      <p>
-        The tolerances are tight. The total pointing error had to stay below 430 µrad, which is
-        about 0.025 degrees. The whole mechanism also had to survive the launch, while staying
-        below 700 g and 10 W.
+        But a laser must be aimed within 430 µrad (0.025 degrees), while every rotating part also
+        turns the satellite itself.
       </p>
     </div>
 
     <div>
       <h3>Solution</h3>
       <p>
-        We split the work into three subsystems: the prism drive that steers the laser, the dynamic
-        balancing that cancels the reaction torque, and the isolation that protects everything
-        against launch vibrations and radiation.
+        We split the work into three groups: prism drive, dynamic balancing and isolation. My
+        group added a motor that accelerates in the opposite direction to cancel the reaction
+        torque. Our design went from 594 g to about 92 g.
       </p>
 
       <p>
-        I worked on the dynamic balancing. We placed an extra motor on the same axis as the prisms,
-        which accelerates in the opposite direction. Our first detailed design weighed 594 g. By using
-        the inertia of the rotor itself instead of a separate tungsten mass, the estimated mass
-        dropped to about 92 g.
-      </p>
-
-      <p>
-        My own part was one of the three balancing concepts and the thermomechanical simulations.
-        The team chose a different concept, because it needs no mechanical connection to the prisms.
-        In SolidWorks, I simulated the design at −45 °C and 85 °C. The final housing shrinks or
-        expands by about 10 to 12 µm at these extremes. This matters, because the gap between the
-        rotor and stator of the motor is only 0.5 mm.
+        I worked out one of the three balancing concepts we compared and simulated the thermal
+        deformation: about 12 µm at most for the final housing. The result is a design study, not
+        a tested product.
       </p>
     </div>
 
     <div>
       <h3>Gained Engineering Insight</h3>
       <p>
-        The main insight I gained from this project was the value of system engineering. The start
-        was chaotic: three groups were designing parts that depended on each other, and a choice in one
-        group could change the design of another.
+        The start was chaotic, because choices in one group affected the others. System
+        engineering solved this: clear roles, a budget per group and aligned interfaces.
       </p>
 
       <p>
-        Later on, we figured it out. Each group had a clear role and its own budget for mass, power,
-        volume and pointing error. We also aligned the parts where the subsystems meet, for example
-        by using the same motor as the prism drive group.
-      </p>
-
-      <p>
-        I also learned that you have to negotiate about margins. The total is fixed, so extra room
-        for one group has to come from another. Our mass budget went from 210 to 350 g and our power
-        budget from 3 to 5 W during the project. So, you need good arguments for the margin you ask for,
-        and you should give back what you do not need.
-      </p>
-
-      <p>
-        The result is a design study, not a tested product. The controller still has to be designed
-        before we know how much of the reaction torque is really cancelled.
+        I also learned to negotiate about margins. With tight tolerances and a fixed total, extra
+        room for one group has to come from another.
       </p>
     </div>
 
