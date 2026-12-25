@@ -428,7 +428,7 @@ td:first-child{
   background: #111;
 }
 
-/* Four images in a 2 x 2 grid */
+/* Images side by side in two equal columns */
 .project-media-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -446,10 +446,6 @@ td:first-child{
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: contain;
-}
-
-.project-media-grid figure:nth-child(n+3) img {
-  aspect-ratio: 4 / 3;
 }
 
 .media-placeholder {
