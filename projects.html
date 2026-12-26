@@ -132,6 +132,111 @@
 
 <article class="project-card">
 
+  <div class="project-media project-media-grid">
+
+    <figure>
+      <img
+        src="assets/projects/mems-actuator-fem.jpg"
+        alt="COMSOL displacement plot of the chevron actuator with six pairs of thin angled beams"
+      >
+      <figcaption>
+        My COMSOL model of the chevron actuator: displacement in µm.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="assets/projects/mems-mask.jpg"
+        alt="Mask layout of the chip with two accelerometer variants"
+      >
+      <figcaption>
+        Chip layout with two versions of the accelerometer (mask group).
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <div class="project-body">
+
+    <p class="project-meta">MASTER TEAM PROJECT · TU DELFT · HIGH-TECH ENGINEERING</p>
+
+    <h2>Designing a MEMS Accelerometer for Low-Frequency Vibrations</h2>
+
+    <p>
+      As a team, we designed a motion sensor on a silicon chip that uses a buckled beam to become
+      more sensitive to slow vibrations. I worked on the thermal actuator that buckles this beam.
+    </p>
+
+    <div class="project-tags">
+      <span>MEMS Design</span>
+      <span>Compliant Mechanisms</span>
+      <span>Stiffness Compensation</span>
+      <span>Thermal Actuation</span>
+      <span>FEM -> COMSOL</span>
+      <span>Silicon Microfabrication</span>
+    </div>
+
+  </div>
+
+</article>
+
+
+<section class="project-template">
+
+  <div class="template-grid">
+
+    <div>
+      <h3>Problem</h3>
+      <p>
+        Accelerometers on a chip are small enough to use almost anywhere, for example to
+        monitor structures. But at this scale they are naturally stiff, which makes them less
+        sensitive to slow vibrations.
+      </p>
+
+      <p>
+        Simply making the flexures softer was not allowed: the sensor had to stay above 1 kHz
+        before buckling, and go as low as possible after it.
+      </p>
+    </div>
+
+    <div>
+      <h3>Solution</h3>
+      <p>
+        A thin beam is pushed until it buckles. It then has negative stiffness, which cancels
+        most of the stiffness of the other flexures. In our calculations, the resonance frequency
+        drops from 1006 to 323 Hz.
+      </p>
+
+      <p>
+        I built the COMSOL model of the chevron actuator that pushes this beam, and iterated on its
+        dimensions. An electric current heats twelve silicon beams of 2 mm long and 9 µm wide. They
+        expand and push the tip 17 µm forward at only 6.6 V. The result is a design and simulation
+        study, not a tested chip.
+      </p>
+    </div>
+
+    <div>
+      <h3>Gained Engineering Insight</h3>
+      <p>
+        I learned to use thermal expansion, which is usually a problem in precision engineering, as
+        a way to create motion. Longer beams stay cooler and move further, but they cost
+        stiffness and space on the chip.
+      </p>
+
+      <p>
+        At the end, our simulation showed that buckling also pushes the mass sideways, into its
+        protective stops. The sensor was designed for the position before buckling. This taught me
+        to share such effects between groups early, and to simulate the full system sooner.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<article class="project-card">
+
   <div class="project-media">
 
     <figure>
